@@ -1,0 +1,387 @@
+
+/* General page setup */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #f5f6f8;
+  color: #222;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header and navigation */
+.site-header {
+  width: min(100% - 32px, 620px);
+  margin: 24px auto 18px;
+  padding: 0;
+  background: #bfbfbf;
+  border-radius: 7px;
+}
+
+.main-nav {
+  min-height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding: 5px;
+}
+
+.main-nav a,
+.main-nav button {
+  display: inline-block;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  color: #222;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.main-nav a:hover,
+.main-nav button:hover,
+.main-nav a.router-link-active {
+  background: #8db4e5;
+  color: #111;
+}
+
+/* Main page layout */
+main {
+  width: 100%;
+}
+
+.page-shell {
+  width: min(100% - 24px, 620px);
+  margin: 0 auto;
+  flex: 1;
+}
+
+.centered-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 28px 0;
+}
+
+.page-panel {
+  width: 100%;
+  max-width: 560px;
+  background: #bfbfbf;
+  padding: 28px;
+  border-radius: 7px;
+}
+
+/* Signup, Login, Add Post and individual Post forms */
+.form-card {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 28px;
+  background: #eaf0df;
+  border-radius: 12px;
+}
+
+.form-card h1 {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: normal;
+}
+
+.form-card form {
+  width: 100%;
+}
+
+.form-card form > div {
+  margin-bottom: 12px;
+}
+
+.form-card label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form-card input,
+.form-card textarea {
+  display: block;
+  width: 100%;
+  min-height: 38px;
+  padding: 9px 13px;
+  border: none;
+  border-radius: 14px;
+  background: white;
+  font: inherit;
+}
+
+.form-card textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-card input:focus,
+.form-card textarea:focus {
+  outline: 2px solid #8db4e5;
+}
+
+.form-card button,
+.primary-button {
+  display: inline-block;
+  min-width: 90px;
+  padding: 9px 20px;
+  border: none;
+  border-radius: 18px;
+  background: #8db4e5;
+  color: #17283e;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.form-card button:hover,
+.primary-button:hover {
+  background: #6f9fd9;
+}
+
+.form-card form button {
+  display: block;
+  margin: 16px auto 0;
+}
+
+.form-card p {
+  margin-top: 16px;
+}
+
+.form-card ul {
+  padding-left: 20px;
+  color: #9b2525;
+}
+
+/* Home page */
+.feed-layout {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr 1fr;
+  gap: 12px;
+  min-height: 390px;
+}
+
+.side-panel {
+  min-height: 300px;
+  background: #bfbfbf;
+  border-radius: 7px;
+}
+
+.side-panel p {
+  text-align: center;
+}
+
+.posts {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-actions {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 10px;
+}
+
+.post {
+  padding: 16px;
+  background: #d9d9d9;
+  border-radius: 12px;
+}
+
+.post p {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.post a {
+  color: #222;
+  text-decoration: none;
+}
+
+.post a:hover {
+  text-decoration: underline;
+}
+
+.post header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.post time {
+  margin-left: auto;
+  font-size: 12px;
+}
+
+.mini-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Footer */
+.site-footer {
+  width: min(100% - 32px, 620px);
+  margin: 16px auto 20px;
+  padding: 14px;
+  background: #bfbfbf;
+  border-radius: 7px;
+  text-align: center;
+}
+
+/* Messages */
+.error-message {
+  color: #a32121;
+  text-align: center;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+  .feed-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    display: none;
+  }
+
+  .main-nav a,
+  .main-nav button {
+    padding: 8px 10px;
+  }
+
+  .form-card {
+    padding: 18px;
+  }
+}
+
+/* Home page buttons and posts */
+.logout-button {
+  align-self: center;
+  margin-bottom: 5px;
+}
+
+.post {
+  display: block;
+  min-height: 70px;
+  padding: 12px;
+  background: #d9d9d9;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #222;
+}
+
+.post time {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+}
+
+.post p {
+  margin: 12px 0 0;
+  text-align: left;
+}
+
+.home-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 5px;
+}
+
+.post-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.form-card textarea {
+  width: 100%;
+  min-height: 65px;
+  overflow-y: hidden;
+  resize: none;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 14px;
+  background: white;
+  font: inherit;
+  line-height: 1.5;
+}
+
+
+.body-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.body-field label {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.body-field textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  height: 38px;
+  resize: none;
+  overflow-y: auto;
+}
+
+
+.login-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.login-buttons button {
+  min-width: 90px;
+  padding: 9px 20px;
+  border: none;
+  border-radius: 18px;
+  background: #8db4e5;
+  color: #17283e;
+  cursor: pointer;
+  font: inherit;
+}
+
+.login-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.login-buttons span {
+  font-weight: bold;
+}
