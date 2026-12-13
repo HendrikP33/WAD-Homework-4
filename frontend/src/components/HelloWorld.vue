@@ -1,3 +1,7 @@
+<!-- See terve asi on Vue vaikimisi loodud komponent, siin mingi
+Vue enda tervitussõnum ja erinevad vue dokumentatsiooni ja tööriistade lingid
+Tegelikkuses projekti jaoks ebavajalik vist-->
+
 <template>
   <div class="hello">
     <h1>{{ msg }}</h1>
